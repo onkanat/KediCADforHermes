@@ -1,11 +1,12 @@
 # Architecture
 
-KediCAD is a pure-Python FreeCAD 1.1 addon. The panel talks to the Claude Code
-or Codex CLI; code the model writes runs inside the live FreeCAD document.
+KediCAD is a pure-Python FreeCAD 1.1+ addon. The panel talks to Claude Code,
+Codex CLI, Hermes Agent CLI (`hermes`), or Antigravity CLI (`agy`); code the
+model writes runs inside the live FreeCAD document.
 
 ```
 InitGui.py  ->  kedicad/ui/dock.py  ->  kedicad/conversation.py
-                                         |-> kedicad/transport/   (Claude Code or Codex CLI)
+                                         |-> kedicad/transport/   (Claude, Codex, Hermes, or Antigravity CLI)
                                          |-> kedicad/execution/   (run, verify, measure)
                                          '-> kedicad/context/     (document -> text)
 ```
@@ -46,6 +47,12 @@ InitGui.py  ->  kedicad/ui/dock.py  ->  kedicad/conversation.py
 
 ```powershell
 & "C:\Program Files\FreeCAD 1.1\bin\freecadcmd.exe" tests\test_dogrulama_fc.py
+```
+
+On macOS:
+
+```sh
+/Applications/FreeCAD.app/Contents/Resources/bin/freecadcmd tests/test_dogrulama_fc.py
 ```
 
 Each suite writes `tests/_son_<name>.txt` with a pass/fail summary.
